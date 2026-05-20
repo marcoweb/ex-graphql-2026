@@ -1,0 +1,19 @@
+type Afericao {
+    id: ID!
+    valor: String
+    idSensor: String
+    unidade: String
+}
+
+type Query {
+    afericoes: [Afericao]
+    afericaoPorId(id: ID!): Afericao
+}
+
+type Mutation {
+    criarAfericao(
+        idSensor: String!,
+        unidade: String!,
+        valor: String!
+    ): Afericao
+}
