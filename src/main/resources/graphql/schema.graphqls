@@ -10,10 +10,14 @@ type Query {
     afericaoPorId(id: ID!): Afericao
 }
 
+input AfericaoInput {
+    idSensor: String!
+    unidade: String!
+    valor: String!
+}
+
 type Mutation {
-    criarAfericao(
-        idSensor: String!,
-        unidade: String!,
-        valor: String!
-    ): Afericao
+    criarAfericao(dados: AfericaoInput!): Afericao!
+    alterarAfericao(id: ID!, dados: AfericaoInput) : Afericao!
+    excluirAfericao(id: ID!) : Boolean!
 }

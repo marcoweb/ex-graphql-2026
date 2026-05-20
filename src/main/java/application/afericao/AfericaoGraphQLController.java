@@ -18,11 +18,19 @@ public class AfericaoGraphQLController {
 
     @QueryMapping
     public AfericaoDTO afericaoPorId(@Argument long id) {
-        return afericaoService.getOne(id)
+        return afericaoService.getOne(id);
     }
 
     @MutationMapping
     public AfericaoDTO criarAfericao(@Argument AfericaoInsertDTO dados) {
         return afericaoService.insert(dados);
+    }
+
+    @MutationMapping
+    public AfericaoDTO alterarAfericao(
+        @Argument Long id,
+        @Argument AfericaoInsertDTO dados
+    ) {
+        return afericaoService.update(id, dados);
     }
 }
